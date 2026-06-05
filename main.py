@@ -1,8 +1,8 @@
 import streamlit as st
 from streamlit_option_menu import option_menu
-import sign_in_auth as sign_in
 import sign_up 
 import profile
+import Resume_analyzer
 
 st.set_page_config (
     page_title="Resume analyzer",
@@ -60,7 +60,7 @@ class MultiApp:
                 }  )
          
         if app == "Resume analyzer":
-            sign_in.app()
+            Resume_analyzer.app()
         if app == "Account":
             sign_up.app()
         if app == "Profile":
