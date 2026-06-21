@@ -368,6 +368,21 @@ def ai_suggestion(name, skill_score, job_similarity, matched_skills, missing_ski
     return " ".join(suggestions)
 
 def app():
+    # Initialize session state variables if not present
+    if "logged_in" not in st.session_state:
+        st.session_state.logged_in = False
+    if "user_name" not in st.session_state:
+        st.session_state.user_name = ""
+    
+    # Check if user is logged in
+    if not st.session_state.logged_in:
+        st.error("❌ Please login first to use the Resume Analyzer")
+        st.info("📍 Go to the **Account** tab to login or sign up")
+        st.stop()
+    
+    st.title(f"👋 Welcome {st.session_state.user_name}")
+    st.markdown("---")
+    
     pdf_file = st.file_uploader("Upload your Resume", type="pdf")
     job_desc = st.text_area("Paste Job Description")
     required_skills = st.text_input("Enter Required Skills (comma separated)")

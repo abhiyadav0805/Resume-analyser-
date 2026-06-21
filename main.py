@@ -1,8 +1,9 @@
 import streamlit as st
 from streamlit_option_menu import option_menu
 import sign_up 
-import profile
+import profile as profile_page
 import Resume_analyzer
+import index
 
 st.set_page_config (
     page_title="Resume analyzer",
@@ -27,10 +28,10 @@ class MultiApp:
         with st.sidebar:
             app = option_menu( 
                 menu_title='Options',
-                options=['Resume analyzer','Account','Profile'],
-                icons =['person-fill', 'person-plus-fill', 'user-circle'],
+                options=['Home', 'Resume analyzer','Account','Profile'],
+                icons =['house-fill', 'file-earmark-pdf', 'person-plus-fill', 'person-circle'],
                 menu_icon='chat-text-fill',
-                default_index=1,
+                default_index=0,
                 
                 styles={
                     "container":{
@@ -59,12 +60,14 @@ class MultiApp:
                     }
                 }  )
          
+        if app == "Home":
+            index.app()
         if app == "Resume analyzer":
             Resume_analyzer.app()
         if app == "Account":
             sign_up.app()
         if app == "Profile":
-            profile.app()
+            profile_page.app()
             
 obj =MultiApp()
 obj.run()
